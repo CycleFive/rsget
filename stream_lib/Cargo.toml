@@ -11,7 +11,7 @@ repository = "https://github.com/Erk-/rsget/tree/master/stream_lib"
 
 [dependencies]
 hls_m3u8 = "0.4.1"
-reqwest = { version = "0.12", default-features = false, features = ["stream"] }
+reqwest = { version = "0.13", default-features = false, features = ["stream"] }
 tracing = "0.1.40"
 url = "2.5.0"
 futures-util = "0.3.30"
@@ -25,11 +25,15 @@ tracing-subscriber = "0.3.18"
 tokio = { version = "1.38", default-features = false, features = ["fs", "rt", "sync", "time", "macros"] }
 
 [features]
-# Default to rustls so we don't pull in openssl
+# Default to rustls so we don't pull in openssl. Note: in reqwest 0.13 the
+# `rustls-tls` feature was renamed to `rustls`, and the separate
+# `rustls-tls-webpki-roots` feature was rolled into the default rustls path
+# (which uses rustls-platform-verifier internally). We keep the
+# `rustls-tls` name on this side so consumers like songbird that reference
+# `stream_lib?/rustls-tls` keep working.
 default = ["rustls-tls"]
 rustls-tls = [
-  "reqwest/rustls-tls",
-  "reqwest/rustls-tls-webpki-roots",
+  "reqwest/rustls",
 ]
 native-tls = [
   "reqwest/native-tls",
